@@ -1,0 +1,36 @@
+Categories:
+  - Reading
+License: MIT
+AuthorName: Muamar Fariq Salafy
+WebSite: https://fariqsalafy.github.io/quran-apk/
+SourceCode: https://github.com/fariqsalafy/quran-apk
+IssueTracker: https://github.com/fariqsalafy/quran-apk/issues
+
+AutoName: Al quran [No ADS]
+
+RepoType: git
+Repo: https://github.com/fariqsalafy/quran-apk.git
+
+Builds:
+  - versionName: 4.0.1
+    versionCode: 40101
+    commit: v4.0.1
+    sudo:
+      - apt-get update
+      - apt-get install -y -t bookworm-backports nodejs npm || apt-get install -y nodejs npm
+    init: cd ../.. && npm ci --ignore-scripts && npx cap sync android
+    subdir: android/app
+    gradle:
+      - yes
+    rm:
+      - node_modules
+
+AntiFeatures:
+  NonFreeAssets:
+    en-US: Bundled Qur'an text, translation and fonts are third-party content
+      under their own terms (see attribution in the app); the app code is MIT.
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 4.0.1
+CurrentVersionCode: 40101

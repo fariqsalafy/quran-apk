@@ -1,0 +1,11 @@
+Al quran [No ADS] is a free Qur'an app for Android with no advertising and no trackers.
+
+Features:
+- Complete 30 juz in both Uthmani and IndoPak scripts, fully offline
+- Indonesian translation and Tafsir Jalalain for 6,236 verses, offline
+- Per-verse audio recitation with offline download
+- Bookmarks with custom names, last-read position, tilawah progress
+- Prayer times with adhan reminders
+- All reading data stays on your device; no account, no analytics
+
+Qur'an text: Tanzil Project (CC BY 3.0) and QuranWBW. Indonesian translation: Ministry of Religious Affairs of Indonesia. Fonts: KFGQPC and IndoPak Nastaleeq. Full attribution is included in the app.

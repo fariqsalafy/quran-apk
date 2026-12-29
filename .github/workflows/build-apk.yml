@@ -30,7 +30,7 @@ jobs:
         run: npm install
 
       - name: Add Android platform
-        run: npx cap add android
+        run: "[ -d android ] || npx cap add android"
 
       - name: Generate icon & splash
         run: npx @capacitor/assets generate --android --assetPath resources || echo "lewati - pakai ikon default"
@@ -51,7 +51,7 @@ jobs:
 
       - name: Configure release signing + versionCode
         env:
-          VC: ${{ github.run_number }}
+          VC: ${{ format('401{0}', github.run_number) }}
         run: |
           cd android
           if [ -f release.jks ]; then

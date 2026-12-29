@@ -1,4 +1,10 @@
 node_modules/
-android/
 dist/
 *.apk
+*.aab
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/release.jks
+android/capacitor-cordova-android-plugins/build/
