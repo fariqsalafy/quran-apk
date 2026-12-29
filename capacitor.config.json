@@ -1,6 +1,6 @@
 {
-  "appId": "id.sch.smpabbs.quran",
-  "appName": "Al-Qur'an Digital",
+  "appId": "id.alquran.noads",
+  "appName": "Al quran [No ADS]",
   "webDir": "www",
   "server": {
     "androidScheme": "https"

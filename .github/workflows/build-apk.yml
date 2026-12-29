@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK + AAB (Play Store)
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -60,7 +60,7 @@ jobs:
             echo "tanpa keystore - build debug biasa"
           fi
 
-      - name: Build APK (release)
+      - name: Build APK + AAB (Play Store) (release)
         env:
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -69,7 +69,7 @@ jobs:
           cd android
           chmod +x gradlew
           if [ -f release.jks ]; then
-            ./gradlew assembleRelease
+            ./gradlew assembleRelease bundleRelease
           else
             ./gradlew assembleDebug
           fi
@@ -78,24 +78,30 @@ jobs:
         id: version
         run: echo "version=v$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
 
-      - name: Rename APK
+      - name: Rename APK + AAB
         run: |
           if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then
-            cp android/app/build/outputs/apk/release/app-release.apk "AlQuran-${{ steps.version.outputs.version }}.apk"
+            cp android/app/build/outputs/apk/release/app-release.apk "AlQuran-NoADS-${{ steps.version.outputs.version }}.apk"
+            cp android/app/build/outputs/bundle/release/app-release.aab "AlQuran-NoADS-${{ steps.version.outputs.version }}.aab"
           else
-            cp android/app/build/outputs/apk/debug/app-debug.apk "AlQuran-${{ steps.version.outputs.version }}.apk"
+            cp android/app/build/outputs/apk/debug/app-debug.apk "AlQuran-NoADS-${{ steps.version.outputs.version }}.apk"
+            echo "tanpa keystore - AAB release tidak dibuat"
           fi
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AlQuran-APK
-          path: "AlQuran-*.apk"
+          name: AlQuran-NoADS
+          path: |
+            AlQuran-NoADS-*.apk
+            AlQuran-NoADS-*.aab
 
       - name: Publish to Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: "Al-Qur'an ${{ steps.version.outputs.version }} - Build ${{ github.run_number }}"
-          body: "APK otomatis dari GitHub Actions. Unduh file .apk di bawah, kirim ke HP, lalu instal."
-          files: "AlQuran-*.apk"
+          name: "Al quran [No ADS] ${{ steps.version.outputs.version }} - Build ${{ github.run_number }}"
+          body: "Build otomatis dari GitHub Actions. File .apk untuk instal manual di HP; file .aab untuk unggah ke Google Play Console."
+          files: |
+            AlQuran-NoADS-*.apk
+            AlQuran-NoADS-*.aab
